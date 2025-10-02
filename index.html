@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planetoid - Defend Earth</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="Orange Asteroid.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="Orange Asteroid.png">
+    <link rel="apple-touch-icon" href="Orange Asteroid.png">
+    <link rel="shortcut icon" href="Orange Asteroid.png">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="startScreen" class="screen">
+            <h1>PLANETOID <img src="Man Alone.png" alt="Planet" class="title-planet"></h1>
+            <div class="instructions">
+                <h2>Defend Earth!</h2>
+                <p>🔼🔽 Use Arrow Keys to move up and down</p>
+                <p>🚀 Press SPACE or CLICK to shoot</p>
+                <p>💥 Destroy asteroids before they reach Earth</p>
+                <p>🏆 Score points for each asteroid destroyed</p>
+            </div>
+            <button id="startButton" class="game-button">Start Game</button>
+        </div>
+
+        <div id="gameScreen" class="screen hidden">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            <div id="gameUI">
+                <div id="score">Score: <span id="scoreValue">0</span></div>
+                <div id="health">Health: <span id="healthValue">100</span></div>
+            </div>
+            <div id="gameInstructions" class="game-instructions">
+                <div class="instruction-item">↑↓ Move</div>
+                <div class="instruction-item">SPACE Shoot</div>
+                <div class="instruction-item mobile-only">📱 Tap to move & shoot</div>
+            </div>
+            <div id="mobileControls" class="mobile-controls">
+                <div id="moveUp" class="mobile-btn move-btn">↑</div>
+                <div id="moveDown" class="mobile-btn move-btn">↓</div>
+                <div id="shootBtn" class="mobile-btn shoot-btn">🚀</div>
+            </div>
+        </div>
+
+        <div id="gameOverScreen" class="screen hidden">
+            <h1>GAME OVER</h1>
+            <div class="game-over-content">
+                <h2>Earth Defense Failed!</h2>
+                <p>The asteroids have reached Earth!</p>
+                <div class="final-score">Final Score: <span id="finalScore">0</span></div>
+                <button id="restartButton" class="game-button">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
