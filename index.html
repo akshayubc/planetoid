@@ -3,55 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Planetoid - Defend Earth</title>
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="Orange Asteroid.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="Orange Asteroid.png">
-    <link rel="apple-touch-icon" href="Orange Asteroid.png">
-    <link rel="shortcut icon" href="Orange Asteroid.png">
-    
+    <title>Planetoid — Defend Earth</title>
+    <meta name="description" content="A fast-paced asteroid defense game. Protect Earth from incoming threats.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div id="gameContainer">
         <div id="startScreen" class="screen">
-            <h1>PLANETOID <img src="Man Alone.png" alt="Planet" class="title-planet"></h1>
-            <div class="instructions">
-                <h2>Defend Earth!</h2>
-                <p>🔼🔽 Use Arrow Keys to move up and down</p>
-                <p>🚀 Press SPACE or CLICK to shoot</p>
-                <p>💥 Destroy asteroids before they reach Earth</p>
-                <p>🏆 Score points for each asteroid destroyed</p>
+            <div class="screen-inner">
+                <header class="title-block">
+                    <p class="eyebrow">Earth Defense Initiative</p>
+                    <h1 class="game-title">
+                        <span class="title-main">PLANETOID</span>
+                        <span class="title-accent" aria-hidden="true"></span>
+                    </h1>
+                    <p class="tagline">Hold the line. Destroy every asteroid before it reaches home.</p>
+                </header>
+
+                <div class="instructions">
+                    <h2>How to Play</h2>
+                    <ul class="instruction-list">
+                        <li>
+                            <span class="key-group"><kbd>↑</kbd><kbd>↓</kbd></span>
+                            <span>Move your ship up and down</span>
+                        </li>
+                        <li>
+                            <span class="key-group"><kbd>Space</kbd></span>
+                            <span>Shoot — or click anywhere on desktop</span>
+                        </li>
+                        <li>
+                            <span class="key-icon" aria-hidden="true">✦</span>
+                            <span>+10 points per asteroid destroyed</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <button id="startButton" class="game-button">
+                    <span class="btn-label">Launch Defense</span>
+                    <span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
             </div>
-            <button id="startButton" class="game-button">Start Game</button>
         </div>
 
         <div id="gameScreen" class="screen hidden">
-            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            <div class="canvas-frame">
+                <canvas id="gameCanvas" width="800" height="600"></canvas>
+            </div>
             <div id="gameUI">
-                <div id="score">Score: <span id="scoreValue">0</span></div>
-                <div id="health">Health: <span id="healthValue">100</span></div>
+                <div class="hud-panel hud-score">
+                    <span class="hud-label">Score</span>
+                    <span id="scoreValue" class="hud-value">0</span>
+                </div>
+                <div class="hud-panel hud-health">
+                    <span class="hud-label">Shield</span>
+                    <div class="health-bar-wrap">
+                        <div id="healthBar" class="health-bar" style="width: 100%"></div>
+                    </div>
+                    <span id="healthValue" class="hud-value health-num">100</span>
+                </div>
             </div>
             <div id="gameInstructions" class="game-instructions">
-                <div class="instruction-item">↑↓ Move</div>
-                <div class="instruction-item">SPACE Shoot</div>
-                <div class="instruction-item mobile-only">📱 Tap to move & shoot</div>
+                <div class="instruction-item"><kbd>↑</kbd><kbd>↓</kbd> Move</div>
+                <div class="instruction-item"><kbd>Space</kbd> / Click Shoot</div>
+                <div class="instruction-item mobile-only">Tap controls to play</div>
             </div>
             <div id="mobileControls" class="mobile-controls">
-                <div id="moveUp" class="mobile-btn move-btn">↑</div>
-                <div id="moveDown" class="mobile-btn move-btn">↓</div>
-                <div id="shootBtn" class="mobile-btn shoot-btn">🚀</div>
+                <div class="move-cluster">
+                    <div id="moveUp" class="mobile-btn move-btn" aria-label="Move up">↑</div>
+                    <div id="moveDown" class="mobile-btn move-btn" aria-label="Move down">↓</div>
+                </div>
+                <div id="shootBtn" class="mobile-btn shoot-btn" aria-label="Shoot">●</div>
             </div>
         </div>
 
         <div id="gameOverScreen" class="screen hidden">
-            <h1>GAME OVER</h1>
-            <div class="game-over-content">
-                <h2>Earth Defense Failed!</h2>
-                <p>The asteroids have reached Earth!</p>
-                <div class="final-score">Final Score: <span id="finalScore">0</span></div>
-                <button id="restartButton" class="game-button">Try Again</button>
+            <div class="screen-inner game-over-inner">
+                <p class="eyebrow eyebrow-danger">Mission Failed</p>
+                <h1 class="game-over-title">Earth Breached</h1>
+                <div class="game-over-content">
+                    <p class="game-over-desc">The asteroid field overwhelmed our defenses.</p>
+                    <div class="final-score">
+                        <span class="final-score-label">Final Score</span>
+                        <span id="finalScore" class="final-score-value">0</span>
+                    </div>
+                    <button id="restartButton" class="game-button">
+                        <span class="btn-label">Try Again</span>
+                        <span class="btn-arrow" aria-hidden="true">↻</span>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
